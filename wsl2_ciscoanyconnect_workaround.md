@@ -35,11 +35,11 @@ $ /opt/wsl_dns.py
 ### Disable WSL Resolv Update
 For each Linux instance:
 1. Disable automatic updating of resolv.conf by WSL
-  /etc/resolv.conf
-  ```
-  [network]
-  generateResolvConf = false
-  ```
+    /etc/wslconf
+    ```
+    [network]
+    generateResolvConf = false
+    ```
 2. Restart/Shutdown WSL: `wsl --shutdown` (WARNING: this will kill all current sessions!)
 
 ### Create Powershell Script
