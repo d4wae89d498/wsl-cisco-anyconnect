@@ -14,7 +14,7 @@ Get-NetAdapter | Where-Object {$_.InterfaceDescription -Match "Cisco AnyConnect"
 ```
 You'll need to run the following command in a Powershell session with Administrative permission.
 
-At this point you should have connectivity in your container (but no dns/name resolution). You can test this by runnig `ping 8.8.8.8`. 
+At this point you should have connectivity in your container (but no dns/name resolution). You can test this by running `ping 8.8.8.8`. 
 
 ### DNS Update Script
 You'll need to install the `/opt/wsl_dns.py` script for each Linux VM/instance. The script is located here: https://gist.github.com/pyther/20bba4aee1a7e1485dd065adbf736891
