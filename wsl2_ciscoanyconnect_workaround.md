@@ -17,8 +17,9 @@ You'll need to run the following command in a Powershell session with Administra
 At this point you should have connectivity in your container (but no dns/name resolution). You can test this by running `ping 8.8.8.8`. 
 
 ### DNS Update Script
-You'll need to install the `/opt/wsl_dns.py` script for each Linux VM/instance. The script is located here: https://gist.github.com/pyther/20bba4aee1a7e1485dd065adbf736891
-The script uses python3 built-ins, so make sure you have python3 installed.
+You'll need to install the `/opt/wsl_dns.py` script for each Linux VM/instance.\
+The script is located here: https://gist.github.com/pyther/20bba4aee1a7e1485dd065adbf736891\
+The script needs python3, make sure python3 is installed.
 
 #### Install:
 ```
@@ -43,7 +44,7 @@ For each Linux instance:
 2. Restart/Shutdown WSL: `wsl --shutdown` (WARNING: this will kill all current sessions!)
 
 ### Create Powershell Script
-Create a powershell script for the Interface Metric command, I decided to store mine in `C:/Users/$USER/UpdateAnyConnectMetric.ps1`
+Create a powershell script for the Interface Metric command
 
 %HOMEPATH%/UpdateAnyConnectMetric.ps1
 ```
