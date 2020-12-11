@@ -45,7 +45,7 @@ For each Linux instance:
 ### Create Powershell Script
 Create a powershell script for the Interface Metric command, I decided to store mine in `C:/Users/$USER/UpdateAnyConnectMetric.ps1`
 
-C:/Users/$USER/UpdateAnyConnectMetric.ps1
+%HOMEPATH%/UpdateAnyConnectMetric.ps1
 ```
 Get-NetAdapter | Where-Object {$_.InterfaceDescription -Match "Cisco AnyConnect"} | Set-NetIPInterface -InterfaceMetric 6000
 ```
