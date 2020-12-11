@@ -34,9 +34,9 @@ $ /opt/wsl_dns.py
 ## Automate
 ### Disable WSL Resolv Update
 For each Linux instance:
-1. Disable automatic updating of resolv.conf by WSL\
-    /etc/wsl.conf
+1. Disable automatic updating of resolv.conf by WSL
     ```
+    $ cat /etc/wsl.conf
     [network]
     generateResolvConf = false
     ```
