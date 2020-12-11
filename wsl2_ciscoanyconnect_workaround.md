@@ -65,19 +65,17 @@ Cisco AnyConnect Events
 1. Open Task Scheduler
 2. Create a Folder called `WslAnyConnect` (Optional, but easier to find rules later)
 3. Create Rules
-  1. Update AnyConnect Adapter Interface Metric for WSL2
-    
-    * General: Check: Run with highest privileges
-    * Triggers: On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2039`
-    * Action: Start a program, Program: `Powershell.exe`, Add arguments: `-ExecutionPolicy Bypass -File %HOMEPATH%\UpdateAnyConnectMetric.ps1`
-    * Condition: Uncheck: Start the task only if the computer is on AC power
-  2. Update DNS in WSL2 Linux VMs
-    
-    * Triggers:
-      * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2039`
-      * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2010`
-    * Action: Start a program, Program: `wsl.exe`, Add arguments: `-d fedora -u root /opt/wsl_dns.py`
-     * Condition: Uncheck: Start the task only if the computer is on AC power
+    1. Update AnyConnect Adapter Interface Metric for WSL2
+        * General: Check: Run with highest privileges
+        * Triggers: On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2039`
+        * Action: Start a program, Program: `Powershell.exe`, Add arguments: `-ExecutionPolicy Bypass -File %HOMEPATH%\UpdateAnyConnectMetric.ps1`
+        * Condition: Uncheck: Start the task only if the computer is on AC power
+    2. Update DNS in WSL2 Linux VMs
+        * Triggers:
+            * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2039`
+            * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2010`
+        * Action: Start a program, Program: `wsl.exe`, Add arguments: `-d fedora -u root /opt/wsl_dns.py`
+        * Condition: Uncheck: Start the task only if the computer is on AC power
 4. Test: Connect to the VPN, a powershell windown and command prompt window (wsl) should pop-up briefly 
 
 ## FAQ
