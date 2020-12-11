@@ -92,3 +92,6 @@ A: No, it appears a firewall rule is preventing traffic between Windows and the 
 
 Q: Can I still run WSL1 instances?\
 A: Yes, you can run WSL1 and WSL2 insatnces simutaneously
+
+Q: How do I revert/disable these changes?\
+A: Disable scheduled Tasks, remove/modify `/etc/wsl.conf` from each WSL Instance, Reboot
