@@ -81,13 +81,17 @@ We will create two tasks. The first task, will configure the interface metric wh
 
 ## FAQ
 Q: Does traffic orginating from the Linux VM still route through the VPN?
+
 A: Yes, I believe so. I did not see any leaked traffic when running a tcpdump on my router.
 
 Q: Are VPN resources accessible from the Linux VM?
+
 A: Yes
 
 Q: Can the Linux VM communicate with Windows?
+
 A: No, it appears a firewall rule is preventing traffic between Windows and the Linux VM.
 
 Q: Can I still run WSL1 instances?
+
 A: Yes, you can run WSL1 and WSL2 insatnces simutaneously
