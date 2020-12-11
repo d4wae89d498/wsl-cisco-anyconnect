@@ -55,13 +55,14 @@ Windows Scheduled Tasks allows you to trigger an action when a certain log event
 
 We will create two tasks. The first task, will configure the interface metric when the VPN connects. The second task, will execute the dns update script inside of your Linux VM when the VPN Connects and Disconnects.
 
-Cisco AnyConnect Events
+#### Cisco AnyConnect Events
 - 2127: VPN Adapter Configuration
 - 2080: Host Configuration
 - 2039: VPN Established and Passing Data
 - 2057: Automatic Configuration of Routing Table
 - 2010: VPN Termination
 
+#### Procedure
 1. Open Task Scheduler
 2. Create a Folder called `WslAnyConnect` (Optional, but easier to find rules later)
 3. Create Rules
