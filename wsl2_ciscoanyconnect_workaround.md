@@ -37,16 +37,17 @@ $ /opt/wsl_dns.py
 For each Linux instance:
 1. Disable automatic updating of resolv.conf by WSL
     ```
-    $ cat /etc/wsl.conf
+    $ cat <<EOF > /etc/wsl.conf
     [network]
     generateResolvConf = false
+    EOF
     ```
 2. Restart/Shutdown WSL: `wsl --shutdown` (WARNING: this will kill all current sessions!)
 
 ### Create Powershell Script
 Create a powershell script for the Interface Metric command
 
-%HOMEPATH%/UpdateAnyConnectMetric.ps1
+%HOMEPATH%/wsl/UpdateAnyConnectMetric.ps1
 ```
 Get-NetAdapter | Where-Object {$_.InterfaceDescription -Match "Cisco AnyConnect"} | Set-NetIPInterface -InterfaceMetric 6000
 ```
@@ -65,12 +66,12 @@ We will create two tasks. The first task, will configure the interface metric wh
 
 #### Procedure
 1. Open Task Scheduler
-2. Create a Folder called `WslAnyConnect` (Optional, but easier to find rules later)
+2. Create a Folder called `WSL` (Optional, but easier to find rules later)
 3. Create Rules
     1. Update AnyConnect Adapter Interface Metric for WSL2
         * General: Check: Run with highest privileges
         * Triggers: On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2039`
-        * Action: Start a program, Program: `Powershell.exe`, Add arguments: `-ExecutionPolicy Bypass -File %HOMEPATH%\UpdateAnyConnectMetric.ps1`
+        * Action: Start a program, Program: `Powershell.exe`, Add arguments: `-ExecutionPolicy Bypass -File %HOMEPATH%\wsl\UpdateAnyConnectMetric.ps1`
         * Condition: Uncheck: Start the task only if the computer is on AC power
     2. Update DNS in WSL2 Linux VMs
         * Triggers:
