@@ -60,8 +60,9 @@ We will create two tasks. The first task, will configure the interface metric wh
 #### Cisco AnyConnect Events
 - 2127: VPN Adapter Configuration
 - 2080: Host Configuration
-- 2039: VPN Established and Passing Data
 - 2057: Automatic Configuration of Routing Table
+- 2039: VPN Established and Passing Data
+- 2061: Network Interface for the VPN has gone down
 - 2010: VPN Termination
 
 #### Procedure
@@ -77,6 +78,7 @@ We will create two tasks. The first task, will configure the interface metric wh
         * Triggers:
             * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2039`
             * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2010`
+            * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2061`
         * Action: Start a program, Program: `wsl.exe`, Add arguments: `-d fedora -u root /opt/wsl_dns.py`
         * Condition: Uncheck: Start the task only if the computer is on AC power
 4. Test: Connect to the VPN, a powershell windown and command prompt window (wsl) should pop-up briefly 
