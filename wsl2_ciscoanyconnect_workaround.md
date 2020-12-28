@@ -6,33 +6,66 @@ WSL 2.0 uses a Hyper-V Virtual Network adapter. Network connectivity works witho
 Below outline steps to automatically configure the Interface metric on VPN connect and update DNS settings (/etc/resolv.conf) on connect/disconnect.
 
 
-## Configuration
-### Modify Interface Metrics
+## Manual Configuration
+### Set Interface Metrics
 After connecting to the VPN, you'll want to modify the Interface Metric of the Cisco VPN Adapter
+```powershell
+PS C:\Users\gyurgyik> Get-NetAdapter | Where-Object {$_.InterfaceDescription -Match "Cisco AnyConnect"} | Set-NetIPInterface -InterfaceMetric 6000
 ```
+Run the following command in Powershell with Administrative permission.
+
+At this point you should have connectivity in your container (but without name resolution). You can test this by running `ping 8.8.8.8`. 
+
+### Set DNS servers in Linux VM
+Once connected the VPN determine the DNS servers that are configured:
+```powershell
+PS C:\Users\gyurgyik> (Get-NetAdapter | Where-Object InterfaceDescription -like "Cisco AnyConnect*" | Get-DnsClientServerAddress).ServerAddresses
+135.5.25.53
+135.5.25.16
+```
+
+Update /etc/resolv.conf
+```shell
+N-20S5PF20MB4R:~$ cat /etc/resolv.conf
+nameserver 135.5.25.53
+nameserver 135.5.25.16
+```
+
+Verify Connectivity
+```shell
+ping google.com -c 4
+```
+
+## Automatic Configuration
+
+### Create Scripts
+Save the following scripts to `%homepath%\wsl\scripts`
+
+#### setCiscoVpnMetric.ps1
+```powershell
 Get-NetAdapter | Where-Object {$_.InterfaceDescription -Match "Cisco AnyConnect"} | Set-NetIPInterface -InterfaceMetric 6000
 ```
-You'll need to run the following command in a Powershell session with Administrative permission.
 
-At this point you should have connectivity in your container (but no dns/name resolution). You can test this by running `ping 8.8.8.8`. 
+#### setDns.ps1
+```powershell
+$dnsServers = (Get-NetAdapter | Where-Object InterfaceDescription -like "Cisco AnyConnect*" | Get-DnsClientServerAddress).ServerAddresses -join ','
+$searchSuffix = (Get-DnsClientGlobalSetting).SuffixSearchList -join ','
 
-### DNS Update Script
-You'll need to install the `/opt/wsl_dns.py` script for each Linux VM/instance.\
-The script is located here: https://gist.github.com/pyther/20bba4aee1a7e1485dd065adbf736891\
-The script needs python3, make sure python3 is installed.
+function set-DnsWsl($distro) {
+    if ( $dnsServers ) {    
+        wsl.exe -d $distro -u root /opt/wsl_dns.py --servers $dnsServers --search $searchSuffix
+    }
+    else {
+        wsl.exe -d $distro -u root /opt/wsl_dns.py
+    }
+}
 
-#### Install:
+set-DnsWsl fedora
 ```
-$ curl https://gist.githubusercontent.com/pyther/20bba4aee1a7e1485dd065adbf736891/raw/bb00f46d30da1b1eb7ba0fec4e6946a654c7b186/wsl_dns.py --output /opt/wsl_dns.py
-$ chmod +x /opt/wsl_dns.py
-```
+#### wsl_dns.py
+Download from: https://gist.githubusercontent.com/pyther/20bba4aee1a7e1485dd065adbf736891/raw/bb00f46d30da1b1eb7ba0fec4e6946a654c7b186/wsl_dns.py
 
-#### Test the script:
-```
-$ /opt/wsl_dns.py
-```
 
-## Automate
 ### Disable WSL Resolv Update
 For each Linux instance:
 1. Disable automatic updating of resolv.conf by WSL
@@ -44,12 +77,11 @@ For each Linux instance:
     ```
 2. Restart/Shutdown WSL: `wsl --shutdown` (WARNING: this will kill all current sessions!)
 
-### Create Powershell Script
-Create a powershell script for the Interface Metric command
-
-%HOMEPATH%/wsl/UpdateAnyConnectMetric.ps1
-```
-Get-NetAdapter | Where-Object {$_.InterfaceDescription -Match "Cisco AnyConnect"} | Set-NetIPInterface -InterfaceMetric 6000
+### Copy wsl_dns.py to Linux VMs
+For each VM, run:
+```shell
+$ cp /mnt/c/Users/$username/wsl/scripts/wsl_dns.py /opt/wsl_dns.py
+$ chmod +x /opt/wsl_dns.py
 ```
 
 ### Create Scheduled Tasks
@@ -72,16 +104,16 @@ We will create two tasks. The first task, will configure the interface metric wh
     1. Update AnyConnect Adapter Interface Metric for WSL2
         * General: Check: Run with highest privileges
         * Triggers: On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2039`
-        * Action: Start a program, Program: `Powershell.exe`, Add arguments: `-ExecutionPolicy Bypass -File %HOMEPATH%\wsl\UpdateAnyConnectMetric.ps1`
+        * Action: Start a program, Program: `Powershell.exe`, Add arguments: `-WindowStyle Hidden -NonInteractive -ExecutionPolicy Bypass -File %HOMEPATH%\wsl\scripts\setCiscoVpnMetric.ps1`
         * Condition: Uncheck: Start the task only if the computer is on AC power
     2. Update DNS in WSL2 Linux VMs
         * Triggers:
             * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2039`
             * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2010`
             * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2061`
-        * Action: Start a program, Program: `wsl.exe`, Add arguments: `-d fedora -u root /opt/wsl_dns.py`
+        * Action: Start a program, Program: `Powershell.exe`, Add arguments: `-WindowStyle Hidden -NonInteractive -ExecutionPolicy Bypass -File %HOMEPATH%\wsl\scripts\setDns.ps1`
         * Condition: Uncheck: Start the task only if the computer is on AC power
-4. Test: Connect to the VPN, a powershell windown and command prompt window (wsl) should pop-up briefly 
+4. Test: Connect to the VPN, a powershell window should pop-up briefly 
 
 ## FAQ
 Q: Does traffic orginating from the Linux VM still route through the VPN?\
