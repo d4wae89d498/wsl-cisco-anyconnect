@@ -90,12 +90,10 @@ Windows Scheduled Tasks allows you to trigger an action when a certain log event
 We will create two tasks. The first task, will configure the interface metric when the VPN connects. The second task, will execute the dns update script inside of your Linux VM when the VPN Connects and Disconnects.
 
 #### Cisco AnyConnect Events
-- 2127: VPN Adapter Configuration
-- 2080: Host Configuration
-- 2057: Automatic Configuration of Routing Table
 - 2039: VPN Established and Passing Data
 - 2061: Network Interface for the VPN has gone down
 - 2010: VPN Termination
+- 2041: The entire VPN connection has been re-established.
 
 #### Procedure
 1. Open Task Scheduler
@@ -103,7 +101,9 @@ We will create two tasks. The first task, will configure the interface metric wh
 3. Create Rules
     1. Update AnyConnect Adapter Interface Metric for WSL2
         * General: Check: Run with highest privileges
-        * Triggers: On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2039`
+        * Triggers:
+            * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2039`
+            * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2041`
         * Action: Start a program, Program: `Powershell.exe`, Add arguments: `-WindowStyle Hidden -NonInteractive -ExecutionPolicy Bypass -File %HOMEPATH%\wsl\scripts\setCiscoVpnMetric.ps1`
         * Condition: Uncheck: Start the task only if the computer is on AC power
     2. Update DNS in WSL2 Linux VMs
@@ -111,6 +111,7 @@ We will create two tasks. The first task, will configure the interface metric wh
             * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2039`
             * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2010`
             * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2061`
+            * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2041`
         * Action: Start a program, Program: `Powershell.exe`, Add arguments: `-WindowStyle Hidden -NonInteractive -ExecutionPolicy Bypass -File %HOMEPATH%\wsl\scripts\setDns.ps1`
         * Condition: Uncheck: Start the task only if the computer is on AC power
 4. Test: Connect to the VPN, a powershell window should pop-up briefly 
