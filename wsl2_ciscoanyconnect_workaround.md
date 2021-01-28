@@ -112,6 +112,7 @@ We will create two tasks. The first task, will configure the interface metric wh
             * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2010`
             * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2061`
             * On an Event, Log: `Cisco AnyConnect Secure Mobility Client`, Source: `acvpnagent`, Event ID: `2041`
+            * At log on: At log on of $USER 
         * Action: Start a program, Program: `Powershell.exe`, Add arguments: `-WindowStyle Hidden -NonInteractive -ExecutionPolicy Bypass -File %HOMEPATH%\wsl\scripts\setDns.ps1`
         * Condition: Uncheck: Start the task only if the computer is on AC power
 4. Test: Connect to the VPN, a powershell window should pop-up briefly 
