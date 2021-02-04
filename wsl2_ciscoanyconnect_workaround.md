@@ -20,15 +20,15 @@ At this point you should have connectivity in your container (but without name r
 Once connected the VPN determine the DNS servers that are configured:
 ```powershell
 PS C:\Users\gyurgyik> (Get-NetAdapter | Where-Object InterfaceDescription -like "Cisco AnyConnect*" | Get-DnsClientServerAddress).ServerAddresses
-135.5.25.53
-135.5.25.16
+1.1.1.1
+1.0.0.1
 ```
 
 Update /etc/resolv.conf
 ```shell
 N-20S5PF20MB4R:~$ cat /etc/resolv.conf
-nameserver 135.5.25.53
-nameserver 135.5.25.16
+nameserver 1.1.1.1
+nameserver 1.0.0.1
 ```
 
 Verify Connectivity
