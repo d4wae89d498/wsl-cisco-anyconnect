@@ -36,18 +36,6 @@ This is a workaround for [microsoft/WSL#4277](https://github.com/microsoft/WSL/i
 | `UninstallScheduledTasks.bat` | Remove scheduled tasks |
 | `ShowTaskHistory.bat` | View task history and logs |
 
-### PowerShell Scripts
-
-| File | Description |
-|------|-------------|
-| `setCiscoVpnMetric.ps1` | Sets VPN interface metric to 6000 |
-| `setDns.ps1` | Updates WSL DNS (VPN DNS or public DNS) |
-| `Install-ScheduledTasks.ps1` | Creates Windows Scheduled Tasks |
-| `Uninstall-ScheduledTasks.ps1` | Removes Windows Scheduled Tasks |
-| `Show-TaskHistory.ps1` | Shows task history and VPN events |
-
----
-
 ## How It Works
 
 ### Problem
